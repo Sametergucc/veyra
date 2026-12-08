@@ -5,9 +5,9 @@ const subjects = [
   { match: /\b(ETH|Ethereum)\b/i, mark: "Ξ", tag: "Ethereum", tone: "#635f99" },
   { match: /\b(SOL|Solana)\b/i, mark: "≋", tag: "Solana", tone: "#387667" },
   { match: /\b(DOGE|Dogecoin)\b/i, mark: "Ð", tag: "Dogecoin", tone: "#99752e" },
-  { match: /fed|rates|inflation|gdp/i, mark: "🏛️", tag: "Ekonomi", tone: "#7e513c" },
-  { match: /election|president|vote/i, mark: "🗳️", tag: "Politika", tone: "#546f89" },
-  { match: /cup|league|match|champion/i, mark: "🏆", tag: "Spor", tone: "#426a49" },
+  { match: /fed|rates|inflation|gdp/i, mark: "🏛️", tag: "Economy", tone: "#7e513c" },
+  { match: /election|president|vote/i, mark: "🗳️", tag: "Politics", tone: "#546f89" },
+  { match: /cup|league|match|champion/i, mark: "🏆", tag: "Sports", tone: "#426a49" },
 ];
 
 export function MarketArt({ title }: { title: string }) {

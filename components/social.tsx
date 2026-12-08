@@ -51,29 +51,29 @@ const short = (address: string) =>
   address.slice(0, 5) + "…" + address.slice(-5);
 const name = (wallet: string) =>
   wallet === demoWallet
-    ? "Prova cüzdanı A"
+    ? "Demo wallet A"
     : wallet === "EjfFUTSG9RZJqdm6Q7zJTvy3sVBEUhbrTY89FzDFDvAm"
-      ? "Prova cüzdanı B"
+      ? "Demo wallet B"
       : short(wallet);
 const key = (item: Item) => item.data.id;
 const tradeCache = (id: string) => "veyra:saved-activity:" + id;
 const sleepTime = 60000;
 
 function renderCardInfo(content: React.ReactNode, collapsed: boolean) {
-  return collapsed ? <details className="discovery-facts"><summary>Piyasa bilgileri</summary>{content}</details> : content;
+  return collapsed ? <details className="discovery-facts"><summary>Market details</summary>{content}</details> : content;
 }
 function DiscoveryCover({ card, heading }: { card: Item; heading: string }) {
   const title = card.kind === "prediction" || card.kind === "perp" ? card.data.title : heading;
-  const labels = { prediction: "Tahmin piyasası", perp: "Vadeli piyasa", trade: "Cüzdan işlemi", position: "Açık pozisyon" };
+  const labels = { prediction: "Prediction market", perp: "Perpetual market", trade: "Wallet trade", position: "Open position" };
   return <div className="discovery-cover">
     <MarketArt title={title} />
     <span className="print-caption">{labels[card.kind]}</span>
     <h3>{title}</h3>
     <div className="discovery-number">
-      {card.kind === "prediction" ? <><span>EVET <b>{(card.data.yesPrice * 100).toFixed(1)}¢</b></span><span>HAYIR <b>{(card.data.noPrice * 100).toFixed(1)}¢</b></span></>
-        : card.kind === "perp" ? <span>Son işlem <b>{card.data.lastFill} dUSDT</b></span>
-        : card.kind === "position" ? <span>Yön <b>{card.data.direction}</b></span>
-        : <span>{card.data.action === "buy" ? "Alım" : "İşlem"} <b>{card.data.outcome}</b></span>}
+      {card.kind === "prediction" ? <><span>YES <b>{(card.data.yesPrice * 100).toFixed(1)}¢</b></span><span>NO <b>{(card.data.noPrice * 100).toFixed(1)}¢</b></span></>
+        : card.kind === "perp" ? <span>Last fill <b>{card.data.lastFill} dUSDT</b></span>
+        : card.kind === "position" ? <span>Direction <b>{card.data.direction}</b></span>
+        : <span>{card.data.action === "buy" ? "Buy" : "Trade"} <b>{card.data.outcome}</b></span>}
     </div>
   </div>;
 }
@@ -84,14 +84,14 @@ function Activity({ e }: { e: PredictionActivity }) {
         {name(e.wallet)} · {e.protocol} · {e.action} {e.outcome}
       </p>
       <p>
-        Miktar {e.tokens ? formatRaw(e.tokens) : "unavailable"} tokens ·{" "}
-        {e.cash ? formatRaw(e.cash) : "unavailable"} mUSDC · Ücret dahil fiyat {e.entry?.toFixed(6) ?? "unavailable"}
+        Quantity {e.tokens ? formatRaw(e.tokens) : "unavailable"} tokens ·{" "}
+        {e.cash ? formatRaw(e.cash) : "unavailable"} mUSDC · Fee-inclusive price {e.entry?.toFixed(6) ?? "unavailable"}
       </p>
       <p>
-        Onaylı devnet işlemi · {new Date(e.time).toISOString()} · Gözlem{" "}
+        Confirmed devnet trade · {new Date(e.time).toISOString()} · Observed{" "}
         {new Date(e.observedAt).toISOString()}
       </p>
-      <a href={url(e.signature)}>Kaynak işlemi aç</a>
+      <a href={url(e.signature)}>View source transaction</a>
     </>
   );
 }
@@ -313,7 +313,7 @@ export function SocialScreen({
   const recommendation = ranked.find((c) => !passed.includes(key(c.item)));
   const card = recommendation?.item;
   const nextCard = ranked.find(row => row.item !== card && !passed.includes(key(row.item)))?.item;
-  const [socialTab, setSocialTab] = useState("Akış");
+  const [socialTab, setSocialTab] = useState("Feed");
   const researchMarket =
     card?.kind === "trade"
       ? markets.data?.markets.find((m) => m.id === card.data.market)
@@ -426,8 +426,8 @@ export function SocialScreen({
     id;
   return (
     <>
-      {!discover && <div className="social-tabs" role="group" aria-label="Sosyal bölümler">{["Akış", "Cüzdanlar", "Bildirimler"].map((tab,i) => <button key={tab} aria-pressed={socialTab === tab} onClick={() => {setSocialTab(tab);setCopy(null);setPerpCopy(null);setDetail(null);}}><span aria-hidden="true">{["📰","👥","🔔"][i]}</span> {tab}</button>)}</div>}
-      {!discover && socialTab === "Cüzdanlar" && (
+      {!discover && <div className="social-tabs" role="group" aria-label="Social sections">{["Feed", "Wallets", "Notifications"].map((tab,i) => <button key={tab} aria-pressed={socialTab === tab} onClick={() => {setSocialTab(tab);setCopy(null);setPerpCopy(null);setDetail(null);}}><span aria-hidden="true">{["📰","👥","🔔"][i]}</span> {tab}</button>)}</div>}
+      {!discover && socialTab === "Wallets" && (
         <section className="panel">
           <h2>Tracked wallets</h2>
           <form
@@ -492,15 +492,15 @@ export function SocialScreen({
           )}
         </section>
       )}
-      {!discover && <small>Takiplerin ve kayıtların bu tarayıcıda saklanır.</small>}
+      {!discover && <small>Your follows and saved items stay in this browser.</small>}
       {message && <p role="status">{message}</p>}
-      {(discover || socialTab === "Akış") && <>
+      {(discover || socialTab === "Feed") && <>
       <div className="feed-tabs" role="group" aria-label="Feed filter">
-        {filters.map((f) => <button key={f} type="button" aria-pressed={filter === f} onClick={() => { setFilter(f); setDetail(null); setCopy(null); setPerpCopy(null); setPassed([]); }}>{discover ? ({"For You":"Senin için",Latest:"Yeni",All:"Tümü",Following:"Takip",Traders:"Yatırımcılar","Prediction markets":"Tahmin","Perpetual markets":"Vadeli",Saved:"Kayıtlı"})[f] : f}</button>)}
+        {filters.map((f) => <button key={f} type="button" aria-pressed={filter === f} onClick={() => { setFilter(f); setDetail(null); setCopy(null); setPerpCopy(null); setPassed([]); }}>{discover ? ({"For You":"For you",Latest:"Latest",All:"All",Following:"Following",Traders:"Traders","Prediction markets":"Predictions","Perpetual markets":"Perpetuals",Saved:"Saved"})[f] : f}</button>)}
       </div>
-      {[...queries, markets, perps].some(q => q.isError) && <button onClick={() => { for (const q of [...queries, markets, perps]) if (q.isError) void q.refetch(); }}>Kaynakları yeniden dene</button>}
+      {[...queries, markets, perps].some(q => q.isError) && <button onClick={() => { for (const q of [...queries, markets, perps]) if (q.isError) void q.refetch(); }}>Retry sources</button>}
       {queries.some((q) => q.isPending) && (
-        <p role="status">Cüzdan işlemleri okunuyor…</p>
+        <p role="status">Reading wallet activity…</p>
       )}
       {[
         ...new Set(
@@ -596,7 +596,7 @@ export function SocialScreen({
               {card.kind === "trade" && (
                 <button
                   onClick={() => {
-                    setMessage(pref.savedTrades.includes(card.data.id) ? "Listenden çıkarıldı." : "Kayıtlı listene eklendi.");
+                    setMessage(pref.savedTrades.includes(card.data.id) ? "Removed from your list." : "Added to your saved list.");
                     localStorage.setItem(
                       tradeCache(card.data.id),
                       JSON.stringify(card.data),
@@ -606,16 +606,16 @@ export function SocialScreen({
                     });
                   }}
                 >
-                  {pref.savedTrades.includes(card.data.id) ? "★ Kaydedildi" : "☆ Kaydet"}
+                  {pref.savedTrades.includes(card.data.id) ? "★ Saved" : "☆ Save"}
                 </button>
               )}
               {(card.kind === "prediction" || card.kind === "perp") && <button aria-pressed={pref.watchlist.includes(card.data.id)} onClick={() => {
                 const saved = pref.watchlist.includes(card.data.id);
                 pref.update({watchlist: toggle(pref.watchlist, card.data.id)});
-                setMessage(saved ? "Listenden çıkarıldı." : "Kayıtlı listene eklendi.");
-              }}>{pref.watchlist.includes(card.data.id) ? "★ Kaydedildi" : "☆ Kaydet"}</button>}
+                setMessage(saved ? "Removed from your list." : "Added to your saved list.");
+              }}>{pref.watchlist.includes(card.data.id) ? "★ Saved" : "☆ Save"}</button>}
             </div>
-            <details className="swipe-evidence"><summary>Kaynak ve analiz</summary>{recommendation?.reasons.length ? <div className="ranking-note"><strong>Why this appears</strong><p>{recommendation.reasons.join(" ")}</p></div> : null}
+            <details className="swipe-evidence"><summary>Source and analysis</summary>{recommendation?.reasons.length ? <div className="ranking-note"><strong>Why this appears</strong><p>{recommendation.reasons.join(" ")}</p></div> : null}
 
             {researchMarket && <Intel e={marketEvidence(researchMarket)} />}
             </details></Swipe>
@@ -623,12 +623,12 @@ export function SocialScreen({
       </AnimatePresence></div>
       {!card && (
         <div className="empty-state" role={loadingCards ? "status" : undefined}>
-          {loadingCards ? <><strong>Piyasa kaynakları okunuyor</strong><p>Piyasalar ve takip edilen cüzdanlar yükleniyor.</p><div className="loading-line" aria-hidden="true" /></> : passed.length ? <><strong>Bu kartları tamamladın</strong><p>Kartları tekrar inceleyebilirsin.</p><button onClick={() => setPassed([])}>Kartlara dön</button></> : <><strong>Bu filtrede doğrulanmış kayıt bulunamadı</strong><p>Yeni bir gözlem için daha sonra dön veya başka bir filtre seç.</p><button onClick={() => { setFilter("All"); setDetail(null); setCopy(null); setPerpCopy(null); setPassed([]); }}>Tüm kartları göster</button></>}
+          {loadingCards ? <><strong>Reading market sources</strong><p>Loading markets and followed wallets.</p><div className="loading-line" aria-hidden="true" /></> : passed.length ? <><strong>You’ve reached the end</strong><p>You can review these cards again.</p><button onClick={() => setPassed([])}>Back to cards</button></> : <><strong>No verified items match this filter</strong><p>Try another filter or check back for new activity.</p><button onClick={() => { setFilter("All"); setDetail(null); setCopy(null); setPerpCopy(null); setPassed([]); }}>Show all cards</button></>}
         </div>
       )}
       </>}{(detail || copy || perpCopy) && <div id="preview-start" />}{detail && (
         <section className="panel">
-          <h2>Önizleme</h2>
+          <h2>Preview</h2>
           {detail.kind === "trade" || detail.kind === "position" ? (
             <>
               <p>
@@ -653,7 +653,7 @@ export function SocialScreen({
             <p>
               {detail.data.title} · {detail.data.id}{" "}
               {detail.kind === "prediction" ? (
-                <a href={"/markets?market=" + detail.data.id}>Piyasayı aç</a>
+                <a href={"/markets?market=" + detail.data.id}>Open market</a>
               ) : (
                 <>
                   {" "}
@@ -663,12 +663,12 @@ export function SocialScreen({
               )}
             </p>
           )}
-          <button onClick={() => setDetail(null)}>Kartlara dön</button>
+          <button onClick={() => setDetail(null)}>Back to cards</button>
         </section>
       )}
       {copy && (
         <section className="panel">
-          <h2>Kopyalama önizlemesi</h2>
+          <h2>Copy trade preview</h2>
           <Activity e={copy} />
           {pref.mode === "devnet" && (
             <label>
@@ -715,7 +715,7 @@ export function SocialScreen({
               )}
             </>
           )}
-          <button onClick={() => setCopy(null)}>Kartlara dön</button>
+          <button onClick={() => setCopy(null)}>Back to cards</button>
         </section>
       )}
       {perpCopy && (
@@ -731,10 +731,10 @@ export function SocialScreen({
               direction: perpCopy.direction,
             }}
           />
-          <button onClick={() => setPerpCopy(null)}>Kartlara dön</button>
+          <button onClick={() => setPerpCopy(null)}>Back to cards</button>
         </section>
       )}
-      {((!discover && socialTab === "Bildirimler") || (discover && notifications.length > 0)) && <section className="notification-section">
+      {((!discover && socialTab === "Notifications") || (discover && notifications.length > 0)) && <section className="notification-section">
         <span className="eyebrow">NOTIFICATIONS</span>
         {notifications.length ? notifications.map((n) => <p key={n.id}>{n.text}</p>) : <p>No new notifications.</p>}
       </section>}

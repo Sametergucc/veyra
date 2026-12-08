@@ -9,7 +9,7 @@ export default async function Page({
   const { market } = await searchParams;
   return (
     <>
-      <h1>Piyasalar</h1>
+      <h1>Markets</h1>
       
       <MarketInspector key={market} initialMarket={market} />
       <VelocityPaperMarkets />

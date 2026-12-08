@@ -68,18 +68,6 @@ export function useMarketMarks(ids: string[], includePerps = true) {
       ]),
   };
 }
-const riskText: Record<string, string> = {
-  "Checks passed": "Kontroller geçti", "Review": "İncele", "Blocked": "Engellendi",
-  "Trade amount exceeds your limit.": "Tutar, işlem sınırını aşıyor.",
-  "Insufficient virtual USDC.": "Sanal USDC bakiyen yetersiz.",
-  "Entry disadvantage exceeds your limit.": "Kaynak işleme göre fiyat farkı sınırını aşıyor.",
-  "The simulated entry is less favorable than the source fill.": "Sanal giriş fiyatın kaynak işlemden daha dezavantajlı.",
-  "Original entry unavailable.": "Kaynak işlemin giriş fiyatı alınamadı.",
-  "Quote expired or market data unavailable.": "Teklifin süresi doldu veya piyasa verisi alınamadı.",
-  "Quote exceeds your slippage limit.": "Fiyat kayması sınırın aşıldı.",
-  "Amount changed. Preview again.": "Tutar değişti. Yeniden önizle.",
-  "This preview was already executed.": "Bu teklif daha önce kullanıldı.",
-};
 export function PaperTicket({
   market,
   type,
@@ -231,21 +219,21 @@ export function PaperTicket({
       // A remote server can be a fraction of a second ahead of the device.
       // Wait for the observation to become current before applying the existing age limits.
       const ahead = next.observedAt - Date.now();
-      if (ahead > 1500) throw Error("Cihaz saatini kontrol edip teklifi yenile.");
+      if (ahead > 1500) throw Error("Check your device clock and refresh the quote.");
       if (ahead > 0) await new Promise(resolve => setTimeout(resolve, ahead + 1));
       if (current === sequence.current) {
         setClock(Date.now());
-        if (previous && account.generation !== generation) throw Error("Hesap değişti. Yeniden önizle.");
+        if (previous && account.generation !== generation) throw Error("Your account changed. Preview again.");
         setGeneration(account.generation);
         if (previous && previous.input === next.input && previous.output === next.output &&
             previous.minimum === next.minimum && previous.fee === next.fee &&
             previous.price === next.price && previous.winner === next.winner &&
             previous.expires > Date.now()) {
           await confirmPaper(next, generation, marks.markets);
-          setStatus("Sanal işlem kaydedildi · " + next.id);
+          setStatus("Paper trade recorded · " + next.id);
         } else {
           setQuote(next);
-          if (previous) setStatus("Teklif değişti veya süresi doldu. Yeni koşulları inceleyip tekrar onayla.");
+          if (previous) setStatus("The quote changed or expired. Review the new terms and confirm again.");
         }
       }
     } catch (e) {
@@ -263,12 +251,12 @@ export function PaperTicket({
   return (
     <section className="panel order-ticket">
       <h3>
-        Sanal {({buy:"alım",open:"açılış",sell:"satış",close:"kapanış",settle:"tahsilat"})[action]} · {detail?.title ?? market}
+        Paper {action} · {detail?.title ?? market}
       </h3>
-      <p>{money(account.balance.cash)} Sanal USDC kullanılabilir</p>
+      <p>{money(account.balance.cash)} virtual USDC available</p>
       {!position && !copy && (
         <label>
-          Yön
+          Direction
           <select
             value={direction}
             onChange={(e) => {
@@ -286,7 +274,7 @@ export function PaperTicket({
       )}
       {copy && (
         <p>
-          Kopya {direction} · Kaynak cüzdan {copy.wallet} · Kaynak işlem{" "}
+          Copy {direction} · Source wallet {copy.wallet} · Source trade{" "}
           {copy.sourceId}
         </p>
       )}
@@ -295,8 +283,8 @@ export function PaperTicket({
           {action === "sell"
             ? "Outcome tokens to sell"
             : type === "perpetual"
-              ? "Teminat (Sanal USDC)"
-              : "Tutar (Sanal USDC)"}
+              ? "Collateral (virtual USDC)"
+              : "Amount (virtual USDC)"}
           <input
             value={amount}
             onChange={(e) => {
@@ -310,7 +298,7 @@ export function PaperTicket({
       )}
       {action === "open" && (
         <label>
-          Kaldıraç
+          Leverage
           <select
             value={leverage}
             onChange={(e) => {
@@ -327,24 +315,24 @@ export function PaperTicket({
         </label>
       )}
       <button disabled={pending} onClick={() => void prepare()}>
-        Sanal işlemi önizle
+        Preview paper trade
       </button>
       {marks.error && <p role="alert">{marks.error.message}</p>}
       {quote && guard && (
         <div role="dialog" aria-label="Confirm paper order" className="panel">
-          <h4>CopyGuard · {riskText[guard.classification] ?? guard.classification}</h4>
-          {[...guard.blocking, ...guard.warnings].map(x => <p key={x}>{riskText[x] ?? x}</p>)}
+          <h4>CopyGuard · {guard.classification}</h4>
+          {[...guard.blocking, ...guard.warnings].map(x => <p key={x}>{x}</p>)}
           <p>
-            {quote.intent.direction} · Girdi {value(quote.input)} · Beklenen{" "}
-            {value(quote.output)} · Asgari {value(quote.minimum)} · Ücret{" "}
+            {quote.intent.direction} · Input {value(quote.input)} · Expected{" "}
+            {value(quote.output)} · Minimum {value(quote.minimum)} · Fee{" "}
             {value(quote.fee)} virtual USDC
           </p>
           <p>
-            İşlem fiyatı {quote.price.toFixed(6)} · {quote.assumptions}
+            Execution price {quote.price.toFixed(6)} · {quote.assumptions}
           </p>
           {copy && (
             <p>
-              Kaynak giriş fiyatı {copy.entry ?? "unavailable"} · Giriş fiyatı dezavantajı{" "}
+              Source entry price {copy.entry ?? "unavailable"} · Entry disadvantage{" "}
               {copy.entry
                 ? (
                     ((direction === "SHORT"
@@ -357,8 +345,8 @@ export function PaperTicket({
             </p>
           )}
           <p>
-            {quote.provenance.source} · {quote.provenance.network} · Gözlem{" "}
-            {new Date(quote.observedAt).toISOString()} · Son geçerlilik{" "}
+            {quote.provenance.source} · {quote.provenance.network} · Observed{" "}
+            {new Date(quote.observedAt).toISOString()} · Expires{" "}
             {new Date(quote.expires).toISOString()}
           </p>
 
@@ -366,14 +354,14 @@ export function PaperTicket({
             disabled={pending || guard.blocking.length > 0}
             onClick={() => void confirm()}
           >
-            Sanal işlemi onayla
+            Confirm paper trade
           </button>
           <button disabled={pending} onClick={invalidate}>
-            Vazgeç
+            Cancel
           </button>
         </div>
       )}
-      {status && <p role="status">{status} {status.startsWith("Sanal işlem kaydedildi") && <Link href="/portfolio">Pozisyonu ve makbuzu gör ↗</Link>}</p>}
+      {status && <p role="status">{status} {status.startsWith("Paper trade recorded") && <Link href="/portfolio">View position and receipt ↗</Link>}</p>}
     </section>
   );
 }
@@ -386,11 +374,11 @@ export function PaperSummary({
 }) {
   return (
     <dl className="ledger-metrics">
-      <div><dt>Sanal nakit · USDC</dt><dd>{money(balance.cash)}</dd></div>
-      <div><dt>Ayrılan · USDC</dt><dd>{money(balance.reserved)}</dd></div>
-      <div><dt>Açık pozisyon</dt><dd>{positions}</dd></div>
-      <div><dt>Gerçekleşen PnL · USDC</dt><dd>{money(balance.realized)}</dd></div>
-      <div><dt>Ücret · USDC</dt><dd>{money(balance.fees)}</dd></div>
+      <div><dt>Virtual cash · USDC</dt><dd>{money(balance.cash)}</dd></div>
+      <div><dt>Reserved · USDC</dt><dd>{money(balance.reserved)}</dd></div>
+      <div><dt>Open position</dt><dd>{positions}</dd></div>
+      <div><dt>Realized PnL · USDC</dt><dd>{money(balance.realized)}</dd></div>
+      <div><dt>Fee · USDC</dt><dd>{money(balance.fees)}</dd></div>
     </dl>
   );
 }
@@ -484,7 +472,7 @@ export function PaperPortfolio() {
   }
   return (
     <section className="panel">
-      <h2>Sanal hesap özeti</h2><small>Sanal bakiye ve makbuzlar bu tarayıcıda saklanır.</small>
+      <h2>Paper account summary</h2><small>Your paper balance and receipts stay in this browser.</small>
       {account && (
         <>
           <PaperSummary
@@ -509,7 +497,7 @@ export function PaperPortfolio() {
           <option>Cards</option>
         </select>
       </label>
-      {!positions.length && <p>Henüz açık sanal pozisyonun yok.</p>}
+      {!positions.length && <p>You have no open paper positions.</p>}
       {visible.map((p) => {
         const mark = marketFor(p),
           v = valuation(p, mark, clock || undefined);
@@ -593,8 +581,8 @@ export function PaperPortfolio() {
           position={selected}
         />
       )}
-      <h3>İşlem makbuzları</h3>
-      {!account?.history.length && <p>İlk sanal işleminin makbuzu burada görünecek.</p>}
+      <h3>Trade receipts</h3>
+      {!account?.history.length && <p>Your first paper trade receipt will appear here.</p>}
       {account?.history
         .slice()
         .reverse()
@@ -602,7 +590,7 @@ export function PaperPortfolio() {
         .map((r) => (
           <p key={r.id}>
             {r.quote.intent.action} {r.quote.intent.direction} · {r.quote.title}{" "}
-            · Miktar {value(r.quantity)} · Fiyat {r.quote.price.toFixed(6)} ·
+            · Quantity {value(r.quantity)} · Price {r.quote.price.toFixed(6)} ·
             Fee {value(r.quote.fee)} · Realized {money(r.realized)} ·{" "}
             {r.forced ? "Simulated margin exhaustion · " : ""}
             {r.quote.intent.copy
@@ -619,7 +607,7 @@ export function PaperPortfolio() {
           </p>
         ))}
       <details>
-        <summary>Özkaynak ve hesap hareketleri</summary>
+        <summary>Equity and ledger</summary>
         {account?.snapshots.length === 1 && <p>Initial funding only.</p>}
         {account?.snapshots.slice(-12).map((s, i) => (
           <p key={i}>
@@ -631,7 +619,7 @@ export function PaperPortfolio() {
         {account?.ledger.slice(-12).map((l) => (
           <p key={l.id}>
             {l.id} · Cash change {money(l.cash)} · Reserve change{" "}
-            {money(l.reserved)} · Realized {money(l.realized)} · Ücret{" "}
+            {money(l.reserved)} · Realized {money(l.realized)} · Fee{" "}
             {money(l.fees)}
           </p>
         ))}
@@ -649,7 +637,7 @@ export function PaperPortfolio() {
           <button onClick={() => setReset(false)}>Cancel</button>
         </div>
       )}
-      {status && <p role="status">{status} {status.startsWith("Sanal işlem kaydedildi") && <Link href="/portfolio">Pozisyonu ve makbuzu gör ↗</Link>}</p>}
+      {status && <p role="status">{status} {status.startsWith("Paper trade recorded") && <Link href="/portfolio">View position and receipt ↗</Link>}</p>}
     </section>
   );
 }
@@ -666,7 +654,7 @@ export function VelocityPaperMarkets() {
     <section className="market-workspace velocity-workspace">
       <h2>Market Match · Velocity</h2>
       <p>
-        Velocity verileri salt okunur. Protokoller arası karşılaştırma kullanılamıyor.
+        Velocity data is read-only. Cross-protocol comparison is unavailable.
       </p>
       {error && <p role="alert">{error.message}</p>}
       {m ? (
@@ -681,7 +669,7 @@ export function VelocityPaperMarkets() {
               ))}
             </select>
           </label>
-          <dl className="ledger-metrics"><div><dt>Oracle · dUSDT</dt><dd>{m.oraclePrice}</dd></div><div><dt>Son işlem · dUSDT</dt><dd>{m.lastFill}</dd></div></dl>
+          <dl className="ledger-metrics"><div><dt>Oracle · dUSDT</dt><dd>{m.oraclePrice}</dd></div><div><dt>Last fill · dUSDT</dt><dd>{m.lastFill}</dd></div></dl>
           <p>Funding {m.fundingQuotePerBase} dUSDT/base at{" "}
             {new Date(m.fundingTime * 1000).toISOString()}
           </p>

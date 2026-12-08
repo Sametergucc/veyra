@@ -15,7 +15,7 @@ export default function Layout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="tr">
+    <html lang="en">
       <body>
         <Providers>
           <Navigation>{children}</Navigation>

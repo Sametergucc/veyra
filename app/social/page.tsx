@@ -14,7 +14,7 @@ export default async function Page({
   } catch {}
   return (
     <>
-      <h1>Sosyal</h1>
+      <h1>Social</h1>
       <DemoAccount /><SocialScreen key={address} initialWallet={address} />
     </>
   );

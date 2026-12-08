@@ -66,9 +66,9 @@ export function Swipe({
         }
       }}
     >
-      {deck && <div className="swipe-signals" aria-hidden="true"><motion.b style={{opacity:skipOpacity}}>← Geç</motion.b><motion.b style={{opacity:previewOpacity}}>İncele →</motion.b></div>}
+      {deck && <div className="swipe-signals" aria-hidden="true"><motion.b style={{opacity:skipOpacity}}>← Skip</motion.b><motion.b style={{opacity:previewOpacity}}>Inspect →</motion.b></div>}
       {children}
-      {deck && <div className="swipe-choices"><button onClick={() => void choose(-1)}>← Geç</button><button onClick={() => void choose(1)}>İncele →</button></div>}
+      {deck && <div className="swipe-choices"><button onClick={() => void choose(-1)}>← Skip</button><button onClick={() => void choose(1)}>Inspect →</button></div>}
     </motion.article>
   );
 }

@@ -1,5 +1,5 @@
 import { SettingsDesk } from "@/components/settings-desk";
-export const metadata = { title: "Ayarlar" };
+export const metadata = { title: "Settings" };
 export default function Page() {
-  return <><h1>Ayarlar</h1><SettingsDesk /></>;
+  return <><h1>Settings</h1><SettingsDesk /></>;
 }

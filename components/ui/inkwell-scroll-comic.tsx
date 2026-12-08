@@ -449,7 +449,7 @@ export function InkwellScrollComic({
       data-audit-noscroll=""
     >
       <style>{ISC_CSS}</style>
-      <div ref={scrollRef} className="isc-scroll" data-isc-scroller="" tabIndex={0} role="region" aria-label="Kaydırarak Veyra hikâyesini oku">
+      <div ref={scrollRef} className="isc-scroll" data-isc-scroller="" tabIndex={0} role="region" aria-label="Scroll to read the Veyra story">
         <div ref={trackRef} className="isc-track" style={{ height: "650%" }}>
           <div ref={stageRef} className="isc-stage" style={{ height }}>
             <div className="isc-grain" />
@@ -509,7 +509,7 @@ export function InkwellScrollComic({
               <span ref={chRef} className="isc-ch" style={{ color: "var(--isc-ink-ui)" }}>Ch. I / III</span>
               <a className="isc-cta" href={cta.href}>{cta.label}</a>
             </nav>
-            <span ref={hintRef} className="isc-hint" aria-hidden="true" style={{ opacity: 0 }}>Kaydırarak oku</span>
+            <span ref={hintRef} className="isc-hint" aria-hidden="true" style={{ opacity: 0 }}>Scroll to read</span>
           </div>
         </div>
       </div>

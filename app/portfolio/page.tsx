@@ -3,7 +3,7 @@ export const metadata = { title: "Portfolio" };
 export default function Page() {
   return (
     <>
-      <h1>Portföyüm</h1>
+      <h1>My portfolio</h1>
 
       <UnifiedPortfolio />
     </>

@@ -10,8 +10,8 @@ export function UnifiedPortfolio() {
   const { address } = useAddress();
   return (
     <>
-      <header className="portfolio-cover"><div><small>{mode === "paper" ? "SANAL NAKİT" : "HESAP"}</small><h2>{mode === "paper" ? (account ? formatRaw(String(account.balance.cash)) + " USDC" : "Bakiye alınamadı") : mode === "devnet" ? (address ? address.slice(0, 5) + "…" + address.slice(-5) : "Cüzdan seçilmedi") : "Salt okunur"}</h2></div><label>
-        Portföy türü
+      <header className="portfolio-cover"><div><small>{mode === "paper" ? "VIRTUAL CASH" : "ACCOUNT"}</small><h2>{mode === "paper" ? (account ? formatRaw(String(account.balance.cash)) + " USDC" : "Balance unavailable") : mode === "devnet" ? (address ? address.slice(0, 5) + "…" + address.slice(-5) : "No wallet selected") : "Read-only"}</h2></div><label>
+        Portfolio mode
         <select
           value={mode}
           onChange={(e) => update({ mode: e.target.value as typeof mode })}
@@ -25,7 +25,7 @@ export function UnifiedPortfolio() {
         <PaperPortfolio />
       ) : mode === "devnet" ? (
         <section>
-          <h2>Devnet hareketleri</h2>
+          <h2>Devnet activity</h2>
           <Portfolio />
         </section>
       ) : (

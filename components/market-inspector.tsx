@@ -92,7 +92,7 @@ export function MarketInspector({
   return (
     <section className="market-workspace" aria-label="PREDICT market inspector">
       {market && <MarketArt title={market.title} />}<div className="market-heading">
-        <div><span className="eyebrow">PREDICTION MARKETS · PREDICT</span><h2>{market?.title || "Piyasa detayı"}</h2></div>
+        <div><span className="eyebrow">PREDICTION MARKETS · PREDICT</span><h2>{market?.title || "Market details"}</h2></div>
         <button
           disabled={markets.isFetching}
           onClick={() => {
@@ -100,7 +100,7 @@ export function MarketInspector({
             void markets.refetch();
           }}
         >
-          Yenile
+          Refresh
         </button>
       </div>
       {markets.isPending && <p role="status">Loading devnet markets…</p>}
@@ -138,7 +138,7 @@ export function MarketInspector({
             </select>
           </label>
           <div className="outcome-strip"><div><small>YES</small><strong>{market.yesPrice.toFixed(4)}</strong></div><div><small>NO</small><strong>{market.noPrice.toFixed(4)}</strong></div><span>mUSDC</span></div>
-          <details className="market-facts"><summary>Rezervler ve çözüm kuralları</summary><dl className="market-stats">
+          <details className="market-facts"><summary>Reserves and resolution rules</summary><dl className="market-stats">
             <dt>Outcomes</dt>
             <dd>
               YES affirms the market title. NO rejects it. Additional resolution

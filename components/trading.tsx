@@ -352,9 +352,9 @@ export function Portfolio() {
   if (mode !== "devnet" || !address)
     return (
       <div className="empty-state">
-        <strong>Cüzdanını bağla</strong>
-        <p>Bakiyeni ve bu tarayıcıdaki işlem kayıtlarını burada görebilirsin.</p>
-        <Link href="/settings">Cüzdan ayarlarına git <ArrowUpRight size={13} /></Link>
+        <strong>Connect your wallet</strong>
+        <p>View your balance and the trades recorded in this browser.</p>
+        <Link href="/settings">Open wallet settings <ArrowUpRight size={13} /></Link>
       </div>
     );
   return (

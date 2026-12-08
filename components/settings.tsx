@@ -54,7 +54,7 @@ export function StatusPanel() {
   });
   return (
     <section className="panel">
-      <h2>Bağlantı durumu</h2>
+      <h2>Connection status</h2>
       <p>Selected mode · {modeLabels[mode]}</p>
       <p>
         Wallet ·{" "}
@@ -170,7 +170,7 @@ export function SettingsPanel() {
       <section className="panel">
         <h2>Hesap tercihi</h2>
         <label>
-          Çalışma modu
+          Operating mode
           <select
             value={mode}
             onChange={(event) => update({ mode: event.target.value as Mode })}
@@ -184,15 +184,15 @@ export function SettingsPanel() {
         </label>
       </section>
       <section className="panel">
-        <h2>Cüzdan bağlantısı</h2>
+        <h2>Wallet connection</h2>
         <p>
-          Bağlantı, cüzdan adresini paylaşır. Cüzdanın seçtiği ağ doğrulanmamıştır.
+          Connecting shares your wallet address. The selected wallet network is unverified.
         </p>
         {wallet.connected ? (
           <p>{wallet.publicKey?.toBase58()}</p>
         ) : (
           <label>
-            Yüklü cüzdanlar
+            Installed wallets
             <select
               value={wallet.wallet?.adapter.name ?? ""}
               onChange={(event) => {
@@ -204,8 +204,8 @@ export function SettingsPanel() {
             >
               <option value="">
                 {wallet.wallets.length
-                  ? "Cüzdan seç"
-                  : "Uyumlu cüzdan bulunamadı"}
+                  ? "Select wallet"
+                  : "No compatible wallet found"}
               </option>
               {wallet.wallets.map((item) => (
                 <option key={item.adapter.name}>{item.adapter.name}</option>
@@ -223,19 +223,19 @@ export function SettingsPanel() {
           onClick={() => void toggleWallet()}
         >
           {wallet.connected
-            ? "Bağlantıyı kes"
+            ? "Disconnect"
             : wallet.connecting
-              ? "Bağlanıyor…"
-              : "Bağlan"}
+              ? "Connecting…"
+              : "Connect"}
         </button>
         {mode === "devnet" && (
           <div className="panel">
-            <h2>Geçici devnet cüzdanı</h2>
+            <h2>Temporary devnet wallet</h2>
             <p>
-              Anahtar bu tarayıcıda saklanır. Piyasalar ekranından test bakiyesi isteyebilirsin.
+              This key stays in this browser. Request test funds in Markets.
             </p>
             <button disabled={creating} onClick={() => void configureBurner()}>
-              {creating ? "Preparing…" : "Geçici cüzdanı aç"}
+              {creating ? "Preparing…" : "Open temporary wallet"}
             </button>
             {burner && <p>Burner address · {burner}</p>}
           </div>

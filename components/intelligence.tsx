@@ -146,11 +146,11 @@ export function Assistant({ configured }: { configured: boolean }) {
     <section className="research-room">
       <p className="provider-state">
         {configured
-          ? "AI sağlayıcısı bağlı"
-          : "Kural tabanlı araştırma · AI sağlayıcısı bağlı değil"}
+          ? "AI provider connected"
+          : "Rule-based research · AI provider offline"}
       </p>
       <label>
-        Araştırılacak piyasa
+        Research market
         <select
           value={selected ? "selected" : (m?.id ?? "")}
           onChange={(event) => {
@@ -165,7 +165,7 @@ export function Assistant({ configured }: { configured: boolean }) {
           ))}
         </select>
       </label>
-      <div className="research-context"><small>Seçili piyasa</small><h2>{e?.title ?? "Piyasa bekleniyor"}</h2>{e && <small>{e.source} · {e.observedAt}</small>}</div>
+      <div className="research-context"><small>Selected market</small><h2>{e?.title ?? "Waiting for market data"}</h2>{e && <small>{e.source} · {e.observedAt}</small>}</div>
       {markets.error && <p role="alert">{markets.error.message}</p>}
       <div className="research-history" aria-live="polite">{messages.map((msg, i) => (
         <article key={i}>
@@ -182,7 +182,7 @@ export function Assistant({ configured }: { configured: boolean }) {
         "Explain the available observations",
       ].map((q) => (
         <button disabled={!e || chat.isPending} key={q} onClick={() => send(q)}>
-          {q === "What are the risks?" ? "Riskler" : q === "What information is missing?" ? "Eksik bilgiler" : "Verileri açıkla"}
+          {q === "What are the risks?" ? "Risks" : q === "What information is missing?" ? "Missing information" : "Explain the data"}
         </button>
       ))}
       </div><form
@@ -192,19 +192,19 @@ export function Assistant({ configured }: { configured: boolean }) {
         }}
       >
         <label>
-          Sorun
+          Your question
           <input
-            placeholder="Bu piyasa hakkında sor…" maxLength={400}
+            placeholder="Ask about this market…" maxLength={400}
             value={input}
             onChange={(event) => setInput(event.target.value)}
           />
         </label>
-        <button disabled={!e || chat.isPending || !input.trim()}>Gönder</button>
+        <button disabled={!e || chat.isPending || !input.trim()}>Send</button>
       </form>
       {chat.isPending && <p>Reading evidence…</p>}
       {chat.error && <p role="alert">{chat.error.message}</p>}
       {messages.length > 0 && <button disabled={chat.isPending} onClick={() => setMessages([])}>
-        Sohbeti temizle
+        Clear chat
       </button>}
     </section>
   );
