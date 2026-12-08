@@ -22,9 +22,9 @@ const follower = "EjfFUTSG9RZJqdm6Q7zJTvy3sVBEUhbrTY89FzDFDvAm";
       [trader, follower],
     );
     await page.goto(base + "/discover");
-    await page.getByRole("button",{name:"Takip",exact:true}).click();
+    await page.getByRole("button",{name:"Following",exact:true}).click();
     const card = page.getByRole("article", { name: "Discovery card" });
-    await card.getByText("Kaynak ve analiz",{exact:true}).click();
+    await card.getByText("Source and analysis",{exact:true}).click();
     await card.getByText("You follow this wallet.", { exact: false }).waitFor();
     await card
       .getByRole("button", { name: "Market intelligence", exact: true })
@@ -32,7 +32,7 @@ const follower = "EjfFUTSG9RZJqdm6Q7zJTvy3sVBEUhbrTY89FzDFDvAm";
     await card.getByText("Analyzed", { exact: false }).waitFor();
     await card.getByText("opposing", { exact: true }).waitFor();
     await card.getByRole("button", { name: "Close analysis" }).click();
-    await card.getByText("Kaynak ve analiz",{exact:true}).click();
+    await card.getByText("Source and analysis",{exact:true}).click();
     await card.scrollIntoViewIfNeeded();
     const b = await card.boundingBox();
     await page.mouse.move(b.x + 40, b.y + 10);
@@ -58,11 +58,11 @@ const follower = "EjfFUTSG9RZJqdm6Q7zJTvy3sVBEUhbrTY89FzDFDvAm";
     assert.equal(await confirm.isDisabled(), true);
     await dialog.getByRole("button", { name: "Restore defaults" }).click();
     assert.equal(await confirm.isEnabled(), true);
-    await page.getByRole("button",{name:"Kartlara dön"}).click();
-    await card.getByText("Kaynak ve analiz",{exact:true}).click();
+    await page.getByRole("button",{name:"Back to cards"}).click();
+    await card.getByText("Source and analysis",{exact:true}).click();
     await card.getByRole("link", { name: "Ask Veyra" }).click();
     await page
-      .getByRole("button", { name: "Eksik bilgiler" })
+      .getByRole("button", { name: "Missing information" })
       .click();
     await page
       .getByText("External news unavailable.", { exact: false })

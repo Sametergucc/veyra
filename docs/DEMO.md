@@ -1,15 +1,15 @@
-# Veyra · 90 saniyelik jüri demosu
+# Veyra · 90-second demo
 
-| Süre | Eylem | Beklenen sonuç |
+| Time | Action | Expected result |
 |---|---|---|
-| 0–10 sn | Ana sayfada **Demo** düğmesine dokun. | Keşfet açılır. Yeni bir tarayıcıda sanal hesabın başlangıç bakiyesi 1.000 Sanal USDC. |
-| 10–25 sn | **Yatırımcılar** filtresinde **Cüzdan işlemi · Alım** kartını bul. | Kart gerçek bir devnet gözlemidir. Arkasında sıradaki kart görünür. Piyasa kartı ve örnek arkadaş etkinliği ayrı içeriklerdir. |
-| 25–40 sn | Sağa kaydır veya **İncele →** seç. | Kopyalama önizlemesi açılır. Kaynak işlemi ve yönü incele. Henüz bakiyeden düşülmez. |
-| 40–60 sn | Tutar olarak **0.07** yaz, **Sanal işlemi önizle** seç. | CopyGuard sınıflandırması, varsa gerekçe, fiyat, ücret, kaynak ve teklif süresi görünür. Engelleyici bir uyarı varsa işlem durur. |
-| 60–75 sn | Koşulları okuyup **Sanal işlemi onayla** seç. | Teklif yeniden alınır. Koşullar değişmişse yeni teklif için tekrar onay gerekir. Başarılı işlemde makbuz bağlantısı çıkar. |
-| 75–90 sn | **Pozisyonu ve makbuzu gör** bağlantısını aç. Sayfayı yenile. | Yeni pozisyon, kaynak işlem ve makbuz görünür. Başka işlem yapılmamışsa nakit 999,93 Sanal USDC olur. |
+| 0–10s | Select **Demo** on the home page. | Discover opens. A fresh browser profile starts with 1,000 virtual USDC. |
+| 10–25s | Select **Traders** and find a **Wallet trade** marked **Buy**. | The card represents an observed devnet trade. The next card is visible underneath. |
+| 25–40s | Swipe right or choose **Inspect →**. | Review the source transaction and direction. The balance stays unchanged. |
+| 40–60s | Enter **0.07** and select **Preview paper trade**. | CopyGuard displays the checks, price, fees and quote expiry. |
+| 60–75s | Review the terms and choose **Confirm paper trade**. | Veyra refreshes the quote. Changed terms require another confirmation. |
+| 75–90s | Choose **View position and receipt** and reload. | The position and receipt persist. After this single purchase the remaining balance is 999.93 virtual USDC. |
 
-Kopyalanabilir alım görünmüyorsa **Tahmin** filtresinden bir piyasa seç, **İncele → Piyasayı aç** yolunu izle ve sanal alım formunu kullan. Bu akış manuel sanal alımdır. RPC hatasında **Kaynakları yeniden dene** seç. Takipler ve sanal hesap kullanılan tarayıcı ve site adresinde saklanır.
+If no eligible purchase appears, choose **Predictions**, inspect a market and select **Open market** for a manual paper trade. Select **Retry sources** after a connection error. Follows and paper balances are stored in this browser.
 
 # Planned judging walkthrough
 

@@ -11,9 +11,9 @@ async function rehearse(browser, mobile) {
     await page.goto(base);
     await page.getByRole("button", { name: "Demo", exact: true }).click();
     await page.waitForURL("**/discover");
-    await page.getByRole("button", { name: "Yatırımcılar", exact: true }).click();
+    await page.getByRole("button", { name: "Traders", exact: true }).click();
     const card = page.locator(".swipe-deck-card:visible");
-    await card.getByText("Alım", { exact: false }).first().waitFor();
+    await card.getByText("Buy", { exact: false }).first().waitFor();
     await page.locator(".upcoming-card").waitFor({state:"attached"});
     await card.scrollIntoViewIfNeeded();
     if (mobile) {
@@ -29,14 +29,14 @@ async function rehearse(browser, mobile) {
       await card.focus();
       await page.keyboard.press("ArrowRight");
     }
-    await page.getByLabel("Tutar (Sanal USDC)").fill("0.07");
-    await page.getByRole("button",{name:"Sanal işlemi önizle"}).press("Enter");
+    await page.getByLabel("Amount (virtual USDC)").fill("0.07");
+    await page.getByRole("button",{name:"Preview paper trade"}).press("Enter");
     const dialog = page.getByRole("dialog",{name:"Confirm paper order"});
     await dialog.getByText(/CopyGuard/).waitFor();
     const state = () => page.evaluate(() => JSON.parse(localStorage.getItem("veyra:paper:v1")));
     assert.equal((await state())?.history.length || 0,0);
-    await dialog.getByRole("button",{name:"Sanal işlemi onayla"}).press("Enter");
-    await page.getByRole("link",{name:/Pozisyonu ve makbuzu/}).click();
+    await dialog.getByRole("button",{name:"Confirm paper trade"}).press("Enter");
+    await page.getByRole("link",{name:/View position and receipt/}).click();
     const account = await state(), receipt = account.history.at(-1);
     assert.equal(account.balance.cash,1000000000-70000);
     assert.equal(account.positions.length,1);
