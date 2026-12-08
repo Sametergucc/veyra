@@ -1,0 +1,8 @@
+.git
+.next
+node_modules
+.env*
+.vercel
+*.tsbuildinfo
+*keypair*.json
+devnet-wallet.json

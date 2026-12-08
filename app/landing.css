@@ -1,0 +1,21 @@
+.landing{background:#efe8da;color:#211c17;min-height:100svh;padding:0 clamp(20px,5vw,84px) 48px;font-family:system-ui,sans-serif}
+.landing header,.opening,.chapters{max-width:1500px;margin:auto}.landing header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid #544b3e}.landing header b{font-size:25px;letter-spacing:-.05em}.landing header a,.landing .start{display:inline-flex;align-items:center;gap:12px;font-size:14px;font-weight:600}.opening{display:grid;grid-template-columns:4fr 6fr;gap:3vw;align-items:center;padding:32px 0}.opening-copy small,.chapters small{font:11px/1.5 monospace;letter-spacing:.13em;color:#71442e}.opening h1{font:500 clamp(44px,5vw,85px)/.99 Georgia,serif;letter-spacing:-.055em;margin:22px 0}.opening h1 em{color:#812c21}.opening-copy p,.chapters p{color:#4c4439;font-size:15px;max-width:40ch}.landing .start{background:#241e18;color:#fff4db;padding:12px 19px;margin-top:15px}.landing a:focus-visible{outline:3px solid #98432c}.comic-wrap{min-width:0;border:1px solid #a69a85}.chapters{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid #332b22}.chapters a{padding:23px 22px 10px 0}.chapters h2{font:500 clamp(21px,2vw,32px)/1.16 Georgia,serif;margin:9px 0}.chapters h2 svg{display:inline}.chapters a:hover h2,.landing header a:hover{color:#923b21}.chapters p{font-size:14px}.landing .isc-cta:hover{color:#fff}.landing .isc-nav{color:#211c17}
+@media(max-width:760px){.opening{grid-template-columns:1fr;padding:24px 0;gap:22px}.opening h1{margin:12px 0}.chapters{grid-template-columns:1fr}.chapters a{border-bottom:1px solid #b8aa94}.landing header{padding:14px 0}}
+@media(prefers-reduced-motion:reduce){.comic-wrap .isc-root{display:none}.comic-wrap{min-height:300px;background:#15120e url('/story/panel-walk.webp') center/cover}}
+
+.landing header .veyra-signature{font-size:clamp(29px,3vw,40px);gap:.22em}
+.landing header .veyra-signature svg{width:clamp(36px,4vw,50px);height:auto}
+@media(max-width:410px){
+  .landing header{display:grid;grid-template-columns:1fr auto;row-gap:10px}
+  .landing header .veyra-signature{grid-row:span 2}
+  .landing header>a,.landing header .experience-switch{justify-self:end}
+}
+@media(prefers-reduced-motion:no-preference){
+  .landing .veyra-left,.landing .veyra-right{transform-origin:32px 48px;animation:veyra-fold 560ms cubic-bezier(.18,.76,.24,1) both}
+  .landing .veyra-left{--entry-x:-17px;--entry-turn:-17deg}
+  .landing .veyra-right{--entry-x:17px;--entry-turn:17deg}
+}
+@keyframes veyra-fold{
+  from{opacity:0;transform:translateX(var(--entry-x)) rotate(var(--entry-turn))}
+  to{opacity:1;transform:translateX(0) rotate(0deg)}
+}

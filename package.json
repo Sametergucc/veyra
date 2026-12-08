@@ -1,0 +1,50 @@
+{
+  "name": "veyra",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.ts",
+    "smoke": "node scripts/smoke.mjs",
+    "smoke:paper": "node scripts/paper-smoke.mjs",
+    "smoke:intelligence": "node scripts/intelligence-smoke.mjs",
+    "smoke:social": "node scripts/social-smoke.mjs",
+    "smoke:execution": "node scripts/execution-smoke.mjs"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "1.0.1",
+    "@pm-amm/sdk": "0.2.0",
+    "@solana/spl-token": "0.4.15",
+    "@solana/wallet-adapter-react": "0.15.40",
+    "@solana/web3.js": "1.99.0",
+    "@tanstack/react-query": "^5.0.0",
+    "@velocity-exchange/sdk": "0.27.0",
+    "bs58": "6.0.0",
+    "lucide-react": "^0.468.0",
+    "motion": "^15.0.1",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "16.5.1",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.9.0"
+  },
+  "overrides": {
+    "rpc-websockets": "9.3.6"
+  }
+}
